@@ -23,6 +23,7 @@ public class OverResult {
     private Long id;
     private String matchId;
     private int inningsNumber;
+    private int cycleNumber;
     private int overNumber;
     private int actualRuns;
     private String actualBucket;
