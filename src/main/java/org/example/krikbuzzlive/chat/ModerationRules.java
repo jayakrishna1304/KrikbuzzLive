@@ -20,7 +20,7 @@ public final class ModerationRules {
     /** Blocked even inside a longer word (motherfucker, fuckers). All 3+ letters. */
     private static final Set<String> STEMS = Set.of(
             "fuck", "fuk", "fck", "shit", "bitch", "bastard", "asshole", "dickhead", "slut", "whore",
-            "retard", "madarchod", "behenchod", "bhenchod", "chutiya", "bhosdike", "bhosdi", "loudey","lund","gandu","Dengey","ne amman denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja");
+            "retard", "madarchod", "behenchod", "bhenchod", "chutiya", "bhosdike", "bhosdi", "loudey","lund","gandu","Dengey","ne ammani denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja");
 
     /** Blocked only as a whole word (so class, pass, assist, Scunthorpe are safe). */
     private static final Set<String> EXACT = Set.of(
