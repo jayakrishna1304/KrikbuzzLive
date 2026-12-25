@@ -1,3 +1,8 @@
+<<<<<<< HEAD
+node_modules
+dist
+.env
+=======
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
@@ -46,3 +51,4 @@ application-prod.properties
 
 # Build output
 target/
+>>>>>>> 6f76c5376aec7ce85d0ab526aba39abaa6e47be1
