@@ -1,54 +1,32 @@
-<<<<<<< HEAD
-node_modules
-dist
-.env
-=======
-HELP.md
-target/
+# Java
+**/target/
 .mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+# Node
+**/node_modules/
+**/dist/
+**/.vite/
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
-
-### VS Code ###
-.vscode/
-# Environment variables and secrets
+# Environment
 .env
 .env.*
 !.env.example
 
-# Application configuration containing credentials
-application.properties
-application-local.properties
-application-prod.properties
+# Backend secrets
+**/application.properties
+**/application-local.properties
+**/application-prod.properties
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
 
 # Logs
 *.log
 
-# Build output
-target/
->>>>>>> 6f76c5376aec7ce85d0ab526aba39abaa6e47be1
+# OS files
+.DS_Store
+Thumbs.db
