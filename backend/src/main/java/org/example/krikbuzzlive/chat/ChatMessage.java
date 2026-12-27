@@ -19,15 +19,24 @@ import org.hibernate.annotations.CreationTimestamp;
 @Setter
 @NoArgsConstructor
 public class ChatMessage {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private Long userId;
+
     private String matchId;
+
+    private int cycleNumber;
+
     private String message;
+
     @Enumerated(EnumType.STRING)
     private ModerationStatus moderationStatus = ModerationStatus.PENDING;
+
     private String moderationReason;
+
     @CreationTimestamp
     private Instant createdAt;
 }

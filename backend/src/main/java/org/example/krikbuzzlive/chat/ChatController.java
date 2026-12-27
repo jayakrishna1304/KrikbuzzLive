@@ -20,19 +20,39 @@ public class ChatController {
 
     private final ChatService service;
 
-    /** 201 ok | 400 empty/too long | 422 abusive | 429 too many messages */
+    /**
+     * POST /api/matches/{matchId}/chat?cycleNumber=1
+     */
     @PostMapping("/chat")
-    public ResponseEntity<ChatMessageDto> post(@PathVariable("matchId") String matchId,
-                                               @AuthenticationPrincipal Long userId,
-                                               @Valid @RequestBody ChatRequest req) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.post(matchId, userId, req.text()));
+    public ResponseEntity<ChatMessageDto> post(
+            @PathVariable("matchId") String matchId,
+            @RequestParam("cycleNumber") int cycleNumber,
+            @AuthenticationPrincipal Long userId,
+            @Valid @RequestBody ChatRequest req
+    ) {
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(service.post(
+                        matchId,
+                        cycleNumber,
+                        userId,
+                        req.text()
+                ));
     }
 
-    /** For the first screen load, and to catch up after a reconnect: ?afterId=<last id seen> */
+    /**
+     * GET /api/matches/{matchId}/chat
+     * ?cycleNumber=1&limit=50&afterId=100
+     */
     @GetMapping("/chat")
-    public ChatHistoryResponse history(@PathVariable("matchId") String matchId,
-                                       @RequestParam(name = "limit", defaultValue = "50") int limit,
-                                       @RequestParam(name = "afterId", required = false) Long afterId) {
-        return new ChatHistoryResponse(service.history(matchId, limit, afterId));
+    public ChatHistoryResponse history(
+            @PathVariable("matchId") String matchId,
+            @RequestParam("cycleNumber") int cycleNumber,
+            @RequestParam(name = "limit", defaultValue = "50") int limit,
+            @RequestParam(name = "afterId", required = false) Long afterId
+    ) {
+        return new ChatHistoryResponse(
+                service.history(matchId, cycleNumber, limit, afterId)
+        );
     }
 }

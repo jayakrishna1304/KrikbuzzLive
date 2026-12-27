@@ -20,13 +20,13 @@ public final class ModerationRules {
     /** Blocked even inside a longer word (motherfucker, fuckers). All 3+ letters. */
     private static final Set<String> STEMS = Set.of(
             "fuck", "fuk", "fck", "shit", "bitch", "bastard", "asshole", "dickhead", "slut", "whore",
-            "retard", "madarchod", "behenchod", "bhenchod", "chutiya", "bhosdike", "bhosdi", "loudey","lund","gandu","Dengey","ne ammani denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja");
+            "retard", "madarchod", "behenchod", "bhenchod", "chutiya", "bhosdike", "bhosdi", "loudey","lund","gandu","dengey","ne ammani denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja");
 
     /** Blocked only as a whole word (so class, pass, assist, Scunthorpe are safe). */
     private static final Set<String> EXACT = Set.of(
             "ass", "dick", "cunt", "cunts", "twat", "wanker", "prick", "bollocks", "douche", "douchebag",
             "idiot", "idiots", "moron", "morons", "imbecile", "dumbass", "jackass", "scumbag", "pussy",
-            "randi", "harami", "haramkhor", "kamina","Dengey","ne amman denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja","cheeku", "gudha denga","gudha","lanjodka");
+            "randi", "harami", "haramkhor", "kamina","dengey","ne amman denga","sulli","modda","puku","lanja","erripuka","thevadiyan payyan","chunni","munda","kojja","cheeku", "gudha denga","gudha","lanjodka");
 
     private static final Set<String> STEMS_SQUEEZED = squeezeAll(STEMS, 3);
     private static final Set<String> EXACT_SQUEEZED = squeezeAll(EXACT, 4);

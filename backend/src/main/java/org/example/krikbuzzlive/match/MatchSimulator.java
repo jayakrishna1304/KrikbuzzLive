@@ -46,7 +46,7 @@ public class MatchSimulator {
     private final Map<String, Runtime> runtimes = new HashMap<>();
 
     /** Slightly under 3 s so the "a ball at least every 3 seconds" rule always holds. */
-    @Scheduled(fixedRateString = "${app.simulator.tick-ms:2500}")
+    @Scheduled(fixedRateString = "${app.simulator.tick-ms:3000}")
     public void tick() {
         if (!enabled) return;
 

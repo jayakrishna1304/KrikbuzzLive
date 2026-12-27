@@ -1,27 +1,33 @@
+
 package org.example.krikbuzzlive.realtime;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 
 /**
- * The reconnect algorithm for ONE fan. Pure Java, no Spring, fully unit-tested.
+ * Reconnection and message-ordering algorithm for one WebSocket client.
  *
- *  1. The hub registers the channel FIRST, so every new message is offered to live().
- *  2. While replaying, live() puts messages in the "waiting box" instead of sending them.
- *  3. The hub reads the missed balls from MySQL and feeds them, in order, to replay().
- *  4. finishReplay() sends the waiting box (skipping balls already sent) and switches to live mode.
+ * 1. Register the client before starting database replay.
+ * 2. Queue live messages while replay is in progress.
+ * 3. Replay missed balls from the database in sequence order.
+ * 4. Flush queued live messages after replay.
+ * 5. Ignore duplicate or older ball sequence numbers.
  *
- * Balls carry a seq. Anything with seq <= lastSeq is a duplicate and is dropped.
- * Non-ball messages (chat, leaderboard...) have seq == null and are never dropped.
+ * Non-ball messages have seq == null and are not deduplicated.
  */
 public class ClientChannel {
 
     public record Outbound(Long seq, String json) {}
 
     private final Consumer<String> sink;
-    private final List<Outbound> waitingBox = new ArrayList<>();
+
+    private final List<Outbound> waitingBox =
+            new ArrayList<>();
+
     private long lastSeq;
+
     private boolean replaying = true;
 
     public ClientChannel(long since, Consumer<String> sink) {
@@ -29,36 +35,79 @@ public class ClientChannel {
         this.sink = sink;
     }
 
-    /** A new message just happened. */
-    public synchronized void live(Outbound o) {
-        if (replaying) waitingBox.add(o);
-        else deliver(o);
+    /**
+     * Receives a newly published live message.
+     */
+    public synchronized void live(Outbound outbound) {
+
+        if (replaying) {
+            waitingBox.add(outbound);
+        } else {
+            deliver(outbound);
+        }
     }
 
-    /** A message read back from the database during catch-up. */
-    public synchronized void replay(Outbound o) {
-        deliver(o);
+    /**
+     * Delivers a message retrieved from database replay.
+     */
+    public synchronized void replay(Outbound outbound) {
+        deliver(outbound);
     }
 
+    /**
+     * Finishes replay and switches to live mode.
+     */
     public synchronized void finishReplay() {
-        for (Outbound o : waitingBox) deliver(o);
+
+        // Preserve ball sequence ordering.
+        waitingBox.sort(
+                Comparator.comparing(
+                        Outbound::seq,
+                        Comparator.nullsLast(Long::compareTo)
+                )
+        );
+
+        for (Outbound outbound : waitingBox) {
+            deliver(outbound);
+        }
+
         waitingBox.clear();
+
         replaying = false;
     }
 
+    /**
+     * Returns the latest delivered ball sequence.
+     */
     public synchronized long lastSeq() {
         return lastSeq;
     }
 
+    /**
+     * Indicates whether database replay is active.
+     */
     public synchronized boolean isReplaying() {
         return replaying;
     }
 
-    private void deliver(Outbound o) {
-        if (o.seq() != null) {
-            if (o.seq() <= lastSeq) return;      // duplicate or older than what the fan already has
-            lastSeq = o.seq();
+    /**
+     * Sends a message while avoiding duplicate balls.
+     */
+    private void deliver(Outbound outbound) {
+
+        if (outbound == null) {
+            return;
         }
-        sink.accept(o.json());
+
+        if (outbound.seq() != null) {
+
+            if (outbound.seq() <= lastSeq) {
+                return;
+            }
+
+            lastSeq = outbound.seq();
+        }
+
+        sink.accept(outbound.json());
     }
 }
