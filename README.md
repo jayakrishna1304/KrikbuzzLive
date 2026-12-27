@@ -540,8 +540,4 @@ Full Stack Developer | Java | Spring Boot | React.js | TypeScript | AI Integrati
 
 ---
 
-\<p align="center">
-&#x20; \<strong>🏏 Krikbuzz Live\</strong>
-&#x20; \<br/>
-&#x20; Every Ball. Every Prediction. Every Moment.
-\</p>
+\<p align="center">   \<strong>🏏 Krikbuzz Live\</strong>   \<br/>   Every Ball. Every Prediction. Every Moment. \</p>
