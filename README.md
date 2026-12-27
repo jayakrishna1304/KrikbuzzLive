@@ -281,7 +281,6 @@ KrikbuzzLive/
 **Frontend**
 - React.js.
 - TypeScript.
-- Node.js and npm (required to install dependencies and run the React application).
 
 **AI Services**
 - Google Gemini API Key.
