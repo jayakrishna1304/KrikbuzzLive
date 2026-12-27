@@ -238,6 +238,19 @@ export default function Predict({
     );
   }, [history, target]);
 
+  // Keep pending predictions visible even when the target moves
+  // to another over.
+  const pendingPrediction = useMemo(() => {
+    return (
+      [...history]
+        .filter(
+          prediction =>
+            String(prediction.status).toUpperCase() === 'PENDING'
+        )
+        .sort((a, b) => b.id - a.id)[0] ?? null
+    );
+  }, [history]);
+
   // Most recently evaluated prediction.
   const latestResult = useMemo(() => {
     return (
@@ -265,8 +278,12 @@ export default function Predict({
     return currentPrediction;
   }, [animation, history, currentPrediction]);
 
+  // Preserve the selected bucket while its prediction is pending.
   const selectedBucket =
-    currentPrediction?.bucket ?? target?.myBucket ?? null;
+    currentPrediction?.bucket ??
+    pendingPrediction?.bucket ??
+    target?.myBucket ??
+    null;
 
   const completed =
     String(currentPrediction?.status ?? '').toUpperCase() === 'SCORED';
@@ -300,6 +317,7 @@ export default function Predict({
     }
 
     setBusy(true);
+    setError('');
 
     try {
       await api(
@@ -314,13 +332,16 @@ export default function Predict({
 
       toast(`Prediction locked: ${bucket}`, 'ok');
 
+      // Immediately refresh after saving.
       await refresh();
     } catch (err: unknown) {
-      toast(
+      const message =
         err instanceof Error
           ? err.message
-          : 'Prediction failed'
-      );
+          : 'Prediction failed';
+
+      setError(message);
+      toast(message);
 
       await refresh();
     } finally {
@@ -366,6 +387,13 @@ export default function Predict({
       </section>
     );
   }
+
+  const waitingForResult =
+    !!pendingPrediction ||
+    (
+      !!currentPrediction &&
+      String(currentPrediction.status).toUpperCase() === 'PENDING'
+    );
 
   return (
     <section className="prediction-panel">
@@ -480,8 +508,13 @@ export default function Predict({
         </div>
       )}
 
-      {!completed && selectedBucket && (
-        <p className="prediction-waiting">
+      {/* Keep waiting visible until the backend scores the prediction. */}
+      {waitingForResult && (
+        <p
+          className="prediction-waiting"
+          role="status"
+          aria-live="polite"
+        >
           <span className="prediction-pulse" />
           Waiting for the over to finish...
         </p>
@@ -504,13 +537,18 @@ export default function Predict({
       )}
 
       {busy && (
-        <p className="prediction-saving">
+        <p
+          className="prediction-saving"
+          role="status"
+          aria-live="polite"
+        >
+          <span className="prediction-spinner" />
           Saving your prediction...
         </p>
       )}
 
       {error && target && (
-        <p className="prediction-error" role="status">
+        <p className="prediction-error" role="alert">
           {error}
         </p>
       )}

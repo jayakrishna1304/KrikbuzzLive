@@ -4,12 +4,12 @@ const trimTrailingSlash = (value: string) =>
 
 export const API = trimTrailingSlash(
   import.meta.env.VITE_API_URL ??
-  'http://localhost:8080'
+  'https://krikbuzzlive-production-18570212.up.railway.app'
 );
 
 export const WS = trimTrailingSlash(
   import.meta.env.VITE_WS_URL ??
-  'ws://localhost:8080/ws'
+  'wss://krikbuzzlive-production-18570212.up.railway.app/ws'
 );
 
 export const WS_BASE = WS;

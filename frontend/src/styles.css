@@ -1801,3 +1801,551 @@ main {
 .ball-feed-pagination .pagination-nav {
   min-width: 110px;
 }
+
+/* ==========================================
+   KRiKBUZZ LIVE - RESPONSIVE IMPROVEMENTS
+   ========================================== */
+
+/* Prevent horizontal overflow */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+main,
+.panel,
+.home-page,
+.match-page,
+.admin-page {
+  min-width: 0;
+}
+
+/* Tablet and smaller laptops */
+@media (max-width: 1024px) {
+  .shell main {
+    padding: 28px 22px 130px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .commentary-side {
+    min-width: 0;
+  }
+
+  .match-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .score-hero {
+    padding: 22px;
+  }
+
+  .match-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 799px) {
+  .shell main {
+    padding: 20px 14px 155px;
+  }
+
+  .welcome {
+    padding: 23px 18px;
+    gap: 12px;
+    border-radius: 17px;
+  }
+
+  .welcome h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    overflow-wrap: anywhere;
+  }
+
+  .welcome-ball {
+    font-size: 2.8rem;
+    flex-shrink: 0;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .match-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .match-card {
+    padding: 17px;
+  }
+
+  .fixture {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .match-kicker {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .connection-status {
+    margin-left: 0;
+  }
+
+  .score-hero {
+    padding: 19px 13px;
+    border-radius: 17px;
+  }
+
+  .score-hero-heading {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .team-score-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .overview-team {
+    min-width: 0;
+    padding: 15px 7px;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .overview-team strong {
+    font-size: .85rem;
+  }
+
+  .overview-score {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+
+  .score-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    justify-content: stretch;
+    font-size: .68rem;
+  }
+
+  .score-meta span {
+    min-width: 0;
+  }
+
+  .match-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .match-toolbar h1 {
+    font-size: clamp(1.25rem, 5vw, 1.6rem);
+    overflow-wrap: anywhere;
+  }
+
+  .toolbar-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .toggle-btn {
+    min-width: 0;
+    padding: 10px 7px;
+    font-size: .75rem;
+  }
+
+  /* Horizontally scrollable match navigation */
+  .tabs {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+
+  .tabs button {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feed-panel,
+  .commentary-side {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ball-feed li {
+    gap: 10px;
+  }
+
+  .ball-feed li > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ball-feed-pagination {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pagination-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .scorecard-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-scorecard {
+    padding: 15px 11px;
+    min-width: 0;
+  }
+
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .team-scorecard table {
+    min-width: 280px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .prediction-panel {
+    padding: 17px 13px;
+  }
+
+  .prediction-heading {
+    flex-wrap: wrap;
+  }
+
+  .prediction-buckets {
+    gap: 7px;
+  }
+
+  .prediction-bucket {
+    min-width: 0;
+    font-size: .9rem;
+  }
+
+  .prediction-result {
+    flex-wrap: wrap;
+  }
+
+  .profile {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .profile > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-page .admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audio-dock {
+    left: 9px;
+    right: 9px;
+    bottom: 74px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .audio-dock p {
+    font-size: .75rem;
+  }
+
+  .winner-card {
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+
+  .snack {
+    bottom: 150px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .shell main {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .welcome {
+    padding: 19px 14px;
+  }
+
+  .welcome-ball {
+    font-size: 2.3rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.2rem;
+  }
+
+  .card-top,
+  .card-bottom {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .card-bottom {
+    font-size: .6rem;
+  }
+
+  .score-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .score-meta span {
+    font-size: .62rem;
+  }
+
+  .overview-team {
+    padding: 12px 5px;
+  }
+
+  .team-crest {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ball-feed small {
+    font-size: .62rem;
+    letter-spacing: 0;
+  }
+
+  .ball-feed p {
+    font-size: .85rem;
+  }
+
+  .prediction-history {
+    flex-wrap: wrap;
+  }
+
+  .msgs {
+    height: min(320px, 45vh);
+  }
+
+  .winner-score {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .shell main {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .side {
+    padding-left: 3px;
+    padding-right: 3px;
+    gap: 2px;
+  }
+
+  .side a,
+  .side button {
+    padding: 7px 5px;
+    font-size: .68rem;
+  }
+
+  .toolbar-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .team-score-overview {
+    gap: 6px;
+  }
+
+  .overview-team strong {
+    font-size: .75rem;
+  }
+}
+
+/* Authentication page */
+.panel.auth {
+  width: min(100% - 32px, 440px);
+  max-width: 440px;
+  margin: clamp(28px, 9vh, 90px) auto 40px;
+  padding: clamp(22px, 5vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  border-radius: 18px;
+}
+
+.panel.auth h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+}
+
+.panel.auth label {
+  width: 100%;
+  gap: 8px;
+  font-size: .85rem;
+}
+
+.panel.auth input {
+  width: 100%;
+  min-height: 46px;
+}
+
+.panel.auth button {
+  width: 100%;
+  min-height: 46px;
+}
+
+.panel.auth > a {
+  text-align: center;
+  font-size: .85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .panel.auth {
+    width: calc(100% - 28px);
+    margin: 28px auto;
+    padding: 22px 17px;
+    gap: 15px;
+  }
+}
+
+/* Prediction waiting and saving states */
+.prediction-waiting,
+.prediction-saving {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 13px 15px;
+  border: 1px solid rgba(145, 105, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(112, 73, 190, 0.12);
+  color: #e1d8ff;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.prediction-pulse {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a66cff;
+  box-shadow: 0 0 12px #a66cff;
+  animation: predictionWaitingPulse 1s ease-in-out infinite;
+}
+
+@keyframes predictionWaitingPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.prediction-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  border: 2px solid rgba(190, 170, 255, 0.3);
+  border-top-color: #b99aff;
+  border-radius: 50%;
+  animation: predictionSpin 0.7s linear infinite;
+}
+
+@keyframes predictionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mobile prediction layout */
+@media (max-width: 480px) {
+  .prediction-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .prediction-heading {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .prediction-heading h3 {
+    font-size: 1.2rem;
+  }
+
+  .prediction-buckets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .prediction-bucket {
+    min-width: 0;
+    padding: 12px 6px;
+    font-size: 0.85rem;
+  }
+
+  .prediction-result {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .prediction-waiting,
+  .prediction-saving {
+    font-size: 0.82rem;
+  }
+}
