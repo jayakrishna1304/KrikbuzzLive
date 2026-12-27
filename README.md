@@ -24,11 +24,9 @@ The application is built using **Java, Spring Boot, React.js, TypeScript, MySQL,
 
 ### 🌐 Live Application
 
-**Live Website:** [https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)
-
-**GitHub Repository:** [https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)
-
-**Architecture Documentation:** [ARCHITECTURE.md](./ARCHITECTURE.md)
+- **Live Website:** [https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)
+- **GitHub Repository:** [https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)
+- **Architecture Documentation:** [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
 
@@ -107,7 +105,7 @@ Fans predict the total runs scored in the upcoming over.
 - Allows fans to ask questions about the ongoing match.
 - Provides match-related information and insights.
 - Uses available match information to support answers.
-- Designed to avoid unsupported match statistics.
+- Designed to avoid inventing unsupported match statistics.
 
 **Groq – AI Chat Moderation**
 
@@ -143,25 +141,25 @@ Fans predict the total runs scored in the upcoming over.
 
 ## 📊 3. Implementation Status
 
-| Feature                               | Implementation Status |
-| ------------------------------------- | --------------------- |
-| User registration and login           | Implemented           |
-| JWT authentication and authorization  | Implemented           |
-| Live match simulator                  | Implemented           |
-| Ball-by-ball feed                     | Implemented           |
-| Scoreboard and innings management     | Implemented           |
-| Native WebSocket communication        | Implemented           |
-| Reconnection and missed-ball recovery | Implemented           |
-| Fan predictions                       | Implemented           |
-| Backend prediction scoring            | Implemented           |
-| Leaderboard                           | Implemented           |
-| Fan chat                              | Implemented           |
-| Chat rate limiting                    | Implemented           |
-| Groq AI chat moderation               | Implemented           |
-| Gemini AI commentary                  | Implemented           |
-| Groq Ask the Match                    | Implemented           |
-| AI match summary on request           | Implemented           |
-| Responsive frontend                   | Implemented           |
+| Feature                               | Status      |
+| ------------------------------------- | ----------- |
+| User registration and login           | Implemented |
+| JWT authentication and authorization  | Implemented |
+| Live match simulator                  | Implemented |
+| Ball-by-ball feed                     | Implemented |
+| Scoreboard and innings management     | Implemented |
+| Native WebSocket communication        | Implemented |
+| Reconnection and missed-ball recovery | Implemented |
+| Fan predictions                       | Implemented |
+| Backend prediction scoring            | Implemented |
+| Leaderboard                           | Implemented |
+| Fan chat                              | Implemented |
+| Chat rate limiting                    | Implemented |
+| Groq AI chat moderation               | Implemented |
+| Gemini AI commentary                  | Implemented |
+| Groq Ask the Match                    | Implemented |
+| AI match summary on request           | Implemented |
+| Responsive frontend                   | Implemented |
 
 ---
 
@@ -234,7 +232,7 @@ For detailed architecture, database relationships, WebSocket recovery and design
 
 Every delivery is assigned an increasing sequence number.
 
-Example WebSocket connection:
+**Example WebSocket connection:**
 
 ```text
 /ws?matchId=demo&since=105
@@ -344,7 +342,7 @@ cd backend/KrikbuzzLive-Backend
 
 Configure the required environment variables.
 
-Example configuration:
+**Backend Environment Configuration:**
 
 ```properties
 MYSQLHOST=localhost
@@ -395,7 +393,7 @@ npm install
 
 Create a local `.env` file using `.env.example` as a reference.
 
-Example frontend configuration:
+**Example frontend configuration:**
 
 ```env
 VITE_API_URL=http://localhost:8080
@@ -434,7 +432,7 @@ The live application supports user registration and login.
 
 ### Test Login Credentials
 
-Users can create their own accounts through the registration page and log in with their registered credentials.
+Users can create their own accounts through the registration page and log in using their registered credentials.
 
 No shared test passwords or private credentials are published in this repository.
 
@@ -540,4 +538,8 @@ Full Stack Developer | Java | Spring Boot | React.js | TypeScript | AI Integrati
 
 ---
 
-\<p align="center">   \<strong>🏏 Krikbuzz Live\</strong>   \<br/>   Every Ball. Every Prediction. Every Moment. \</p>
+\<p align="center">
+&#x20; \<strong>🏏 Krikbuzz Live\</strong>
+&#x20; \<br/>
+&#x20; Every Ball. Every Prediction. Every Moment.
+\</p>
