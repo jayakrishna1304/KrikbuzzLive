@@ -1,11 +1,68 @@
-export const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8080';
-export const WS = import.meta.env.VITE_WS_URL ?? 'ws://localhost:8080/ws';
-export const DEMO = import.meta.env.VITE_DEMO_MATCH_ID ?? 'demo';
+
+const trimTrailingSlash = (value: string) =>
+  value.replace(/\/+$/, '');
+
+export const API = trimTrailingSlash(
+  import.meta.env.VITE_API_URL ??
+  'http://localhost:8080'
+);
+
+export const WS = trimTrailingSlash(
+  import.meta.env.VITE_WS_URL ??
+  'ws://localhost:8080/ws'
+);
+
+export const WS_BASE = WS;
+
+export const DEMO =
+  import.meta.env.VITE_DEMO_MATCH_ID ?? 'demo';
+
 export const EP = {
-  signup: '/api/auth/signup', login: '/api/auth/login', matches: '/api/matches',
-  predictions: id => `/api/matches/${id}/predictions`,
-  leaderboard: id => `/api/matches/${id}/leaderboard`,
-  chat: id => `/api/matches/${id}/chat`,
-  ask: id => `/api/matches/${id}/ask`,
-  simulate: id => `/api/matches/${id}/simulate`,
+  health: '/api/health',
+
+  signup: '/api/auth/signup',
+  login: '/api/auth/login',
+
+  matches: '/api/matches',
+
+  scoreboard: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/scoreboard`,
+
+  balls: (id: string, since = 0) =>
+    `/api/matches/${encodeURIComponent(id)}/balls?since=${encodeURIComponent(String(since))}`,
+
+  predictions: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/predictions`,
+
+  leaderboard: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/predictions/leaderboard`,
+
+  chat: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/chat`,
+
+  ask: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/ask`,
+
+  simulate: (id: string) =>
+    `/api/matches/${encodeURIComponent(id)}/simulate`,
+
+  commentaryPreference:
+    '/api/ai-commentary/preference',
 };
+
+export function matchSocketUrl(
+  matchId: string,
+  since = 0,
+  token?: string
+) {
+  const params = new URLSearchParams();
+
+  params.set('matchId', matchId);
+  params.set('since', String(since));
+
+  if (token) {
+    params.set('token', token);
+  }
+
+  return `${WS}?${params.toString()}`;
+}
