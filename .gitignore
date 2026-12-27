@@ -11,9 +11,7 @@
 .env
 .env.*
 !.env.example
-
-# Backend secrets
-**/application.properties
+# Backend configuration
 **/application-local.properties
 **/application-prod.properties
 
