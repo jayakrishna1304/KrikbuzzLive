@@ -1,59 +1,62 @@
 # 🏏 Krikbuzz Live – Real-Time Cricket Match Centre with AI
 
-<p align="center">
-  <strong>Every Ball. Every Prediction. Every Moment.</strong>
-</p>
+\<p align="center">
+&#x20; \<strong>Every Ball. Every Prediction. Every Moment.\</strong>
+\</p>
 
-<p align="center">
-  <a href="https://krikbuzzlive-ai.netlify.app/">🌐 Live Demo</a> |
-  <a href="https://github.com/jayakrishna1304/KrikbuzzLive">📂 GitHub Repository</a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)">🌐 Live Application\</a> |
+&#x20; \<a href="[https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)">📂 GitHub Repository\</a> |
+&#x20; \<a href="./ARCHITECTURE.md">🏗️ System Architecture\</a>
+\</p>
 
 ---
 
-## 📌 About the Project
+## 📌 1. About the Project
 
-Krikbuzz Live is a full-stack, real-time cricket match centre designed to bring cricket fans together through live match updates, AI-powered features, predictions, leaderboards and fan conversations.
+**Krikbuzz Live** is a full-stack, real-time cricket match centre inspired by modern live sports platforms. It brings cricket fans together through live scores, ball-by-ball updates, AI-powered commentary, predictions, leaderboards and interactive fan chat.
 
-The application features an always-live demo cricket match that automatically generates deliveries and broadcasts updates to connected users using WebSockets.
+The platform features an always-live demo cricket match with the match ID `demo`. A backend ball simulator continuously generates deliveries and broadcasts updates to connected users through native WebSockets.
 
-Fans can follow every ball, predict the runs of the upcoming over, compete on leaderboards, chat with other fans and interact with AI for match insights.
+Fans can follow live match action, predict runs for upcoming overs, compete with other fans, interact through match-based chat and ask AI-powered questions about the match.
 
-The project is developed using **Java, Spring Boot, React.js, TypeScript, MySQL, MongoDB, Native WebSockets, Google Gemini AI and Groq AI.**
+The application is built using **Java, Spring Boot, React.js, TypeScript, MySQL, MongoDB, Native WebSockets, Google Gemini AI and Groq AI**.
 
 ### 🌐 Live Application
 
-**Live Website:** https://krikbuzzlive-ai.netlify.app/
+**Live Website:** [https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)
 
-**GitHub Repository:** https://github.com/jayakrishna1304/KrikbuzzLive
+**GitHub Repository:** [https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)
+
+**Architecture Documentation:** [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 ---
 
-## ✨ Key Features
+## ✨ 2. Key Features
 
-### 🏏 1. Real-Time Cricket Match Centre
+### 🏏 Real-Time Cricket Match Centre
 
 - Always-live demo match with match ID `demo`.
 - Automatic ball simulator.
 - Live scoreboard displaying runs, wickets, overs and run rate.
 - Ball-by-ball delivery updates.
 - Two-innings match flow.
-- Automatic match completion and winner details.
+- Match completion and winner information.
 - Real-time scoreboard synchronization.
 
-### ⚡ 2. WebSocket-Based Real-Time Communication
+### ⚡ WebSocket-Based Real-Time Communication
 
 - Native WebSocket implementation.
-- Live match updates delivered to connected users.
-- Match-specific WebSocket connections.
-- Sequence-number-based delivery tracking.
+- Match-specific connections.
+- Live ball updates to connected fans.
+- Increasing sequence numbers for deliveries.
 - Automatic reconnection support.
 - Missed-ball recovery after network disconnection.
 - Ordered delivery replay before continuing live updates.
 
-### 🎯 3. AI-Assisted Fan Predictions
+### 🎯 Fan Predictions
 
-Fans can predict the total runs scored in the upcoming over.
+Fans predict the total runs scored in the upcoming over.
 
 **Prediction Buckets:**
 
@@ -70,63 +73,64 @@ Fans can predict the total runs scored in the upcoming over.
 
 **Points System:**
 
-- Correct prediction: 10 points.
-- Adjacent prediction: 3 points.
+| Prediction Result   | Points |
+| ------------------- | -----: |
+| Correct prediction  |     10 |
+| Adjacent prediction |      3 |
 
-### 🏆 4. Live Leaderboard
+### 🏆 Live Leaderboard
 
 - Displays fan rankings based on prediction performance.
 - Backend-driven points calculation.
 - Updates as predictions are evaluated.
 - Tracks user prediction performance.
 
-### 💬 5. Real-Time Fan Chat
+### 💬 Real-Time Fan Chat
 
 - Match-based fan communication.
-- Real-time chat experience.
 - Persistent chat messages.
+- Real-time chat experience.
 - Rate limiting of 5 messages per 10 seconds.
 - AI-powered chat moderation.
+- Rejection of messages identified as abusive or inappropriate.
 
-### 🤖 6. AI-Powered Features
+### 🤖 AI-Powered Features
 
-#### Gemini AI – Ball-by-Ball Commentary
+**Google Gemini – Ball-by-Ball Commentary**
 
-- Generates AI commentary for every delivery.
+- Generates AI commentary for deliveries.
 - Uses ball information as the basis for commentary.
-- AI commentary processing is separated from the live scoring flow.
+- Commentary processing is separated from the core live scoring flow.
 
-#### Groq AI – Ask the Match
+**Groq – Ask the Match**
 
 - Allows fans to ask questions about the ongoing match.
 - Provides match-related information and insights.
-- Uses available match data to answer questions.
-- Designed to avoid inventing unsupported match statistics.
+- Uses available match information to support answers.
+- Designed to avoid unsupported match statistics.
 
-#### Groq AI – Chat Moderation
+**Groq – AI Chat Moderation**
 
-- AI-powered moderation of fan chat messages.
-- Checks messages for abusive or inappropriate content.
-- Blocks messages identified as violating moderation rules.
-- Integrated with the backend chat API.
-- Returns HTTP 422 when a message is rejected by moderation.
+- Evaluates submitted fan messages.
+- Identifies abusive or inappropriate content.
+- Blocks messages rejected by moderation.
+- Returns HTTP 422 for messages rejected by moderation.
 
-#### AI Match Summary
+**AI Match Summary**
 
 - Generates an AI-powered match summary when requested.
-- Provides a conversational overview of match information.
-- Helps fans understand important match events.
+- Provides a conversational overview of available match information.
 
-### 🔐 7. Authentication and Authorization
+### 🔐 Authentication and Authorization
 
 - User registration and login.
 - Spring Security integration.
 - JWT-based authentication.
-- Password encryption.
+- Password hashing.
 - Role-based authorization.
 - Protected backend endpoints.
 
-### 📱 8. Responsive User Interface
+### 📱 Responsive User Interface
 
 - Developed using React.js and TypeScript.
 - Mobile-responsive interface.
@@ -137,27 +141,51 @@ Fans can predict the total runs scored in the upcoming over.
 
 ---
 
-## 🛠️ Technology Stack
+## 📊 3. Implementation Status
 
-| Category | Technologies |
-|---|---|
-| Frontend | React.js, TypeScript |
-| Frontend Build Tool | Vite |
-| Backend | Java, Spring Boot |
-| Security | Spring Security, JWT |
-| Database | MySQL |
-| AI Data Storage | MongoDB Atlas |
-| Real-Time Communication | Native WebSockets |
-| AI Commentary | Google Gemini |
-| AI Q&A | Groq |
-| AI Moderation | Groq |
-| Backend Build Tool | Maven |
-| Deployment | Railway, Netlify |
-| Version Control | Git, GitHub |
+| Feature                               | Implementation Status |
+| ------------------------------------- | --------------------- |
+| User registration and login           | Implemented           |
+| JWT authentication and authorization  | Implemented           |
+| Live match simulator                  | Implemented           |
+| Ball-by-ball feed                     | Implemented           |
+| Scoreboard and innings management     | Implemented           |
+| Native WebSocket communication        | Implemented           |
+| Reconnection and missed-ball recovery | Implemented           |
+| Fan predictions                       | Implemented           |
+| Backend prediction scoring            | Implemented           |
+| Leaderboard                           | Implemented           |
+| Fan chat                              | Implemented           |
+| Chat rate limiting                    | Implemented           |
+| Groq AI chat moderation               | Implemented           |
+| Gemini AI commentary                  | Implemented           |
+| Groq Ask the Match                    | Implemented           |
+| AI match summary on request           | Implemented           |
+| Responsive frontend                   | Implemented           |
 
 ---
 
-## 🏗️ System Architecture
+## 🛠️ 4. Technology Stack
+
+| Category                | Technologies         |
+| ----------------------- | -------------------- |
+| Frontend                | React.js, TypeScript |
+| Frontend Build Tool     | Vite                 |
+| Backend                 | Java, Spring Boot    |
+| Security                | Spring Security, JWT |
+| Relational Database     | MySQL                |
+| AI-Related Data Storage | MongoDB Atlas        |
+| Real-Time Communication | Native WebSockets    |
+| AI Commentary           | Google Gemini        |
+| AI Q&A                  | Groq                 |
+| AI Moderation           | Groq                 |
+| Backend Build Tool      | Maven                |
+| Deployment              | Railway, Netlify     |
+| Version Control         | Git, GitHub          |
+
+---
+
+## 🏗️ 5. System Architecture
 
 ```mermaid
 flowchart TD
@@ -188,23 +216,23 @@ flowchart TD
 
 ### Architecture Overview
 
-- **React.js Frontend:** Provides the user interface and communicates with backend services.
-- **Spring Boot Backend:** Handles business logic, authentication, match management, predictions, chat and AI integration.
-- **REST APIs:** Manage application requests and responses.
-- **WebSocket Hub:** Delivers real-time match updates.
-- **Ball Simulator:** Generates deliveries for the continuously running demo match.
-- **MySQL:** Stores relational application data.
-- **MongoDB:** Stores AI-related application data.
-- **Gemini AI:** Generates ball-by-ball commentary.
-- **Groq AI:** Powers Ask the Match and AI chat moderation.
+- **React.js:** Frontend user interface.
+- **Spring Boot:** Backend business logic and application services.
+- **REST APIs:** Frontend-to-backend communication.
+- **Native WebSockets:** Real-time match event delivery.
+- **Ball Simulator:** Generates demo match deliveries.
+- **MySQL:** Stores structured relational application data.
+- **MongoDB Atlas:** Stores AI-related application data.
+- **Gemini:** AI-powered ball commentary.
+- **Groq:** Ask the Match and AI chat moderation.
+
+For detailed architecture, database relationships, WebSocket recovery and design trade-offs, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ---
 
-## 🔄 How WebSocket Reconnection Works
+## 🔄 6. WebSocket Reconnection and Recovery
 
-Krikbuzz Live uses sequence numbers to track ball-by-ball deliveries.
-
-Each delivery receives an increasing sequence number.
+Every delivery is assigned an increasing sequence number.
 
 Example WebSocket connection:
 
@@ -214,24 +242,24 @@ Example WebSocket connection:
 
 ### Reconnection Flow
 
-1. The frontend remembers the last successfully received ball sequence number.
+1. The frontend remembers the last successfully received sequence number.
 2. When the network disconnects, the client attempts to reconnect.
-3. The client sends its match ID and last received sequence number.
+3. The client sends the match ID and last received sequence number.
 4. The backend retrieves missed deliveries.
 5. Missed deliveries are replayed in sequence order.
 6. The client continues receiving live updates.
 
-This approach helps users recover missed match updates after temporary network interruptions.
+This helps fans recover match events after temporary network interruptions.
 
 ---
 
-## 🗄️ Database Design
+## 🗄️ 7. Database Design
 
 ### MySQL
 
-Used for relational application data, including:
+Used for structured relational application data, including:
 
-- Users and authentication-related data.
+- Users and authentication-related information.
 - Matches and players.
 - Match innings.
 - Ball-by-ball deliveries.
@@ -239,13 +267,15 @@ Used for relational application data, including:
 - Leaderboard-related information.
 - Fan chat data.
 
-### MongoDB
+### MongoDB Atlas
 
 Used for AI-related application data.
 
+The database architecture and conceptual entity relationships are documented in [ARCHITECTURE.md](./ARCHITECTURE.md).
+
 ---
 
-## 📂 Project Structure
+## 📂 8. Project Structure
 
 ```text
 KrikbuzzLive/
@@ -260,38 +290,43 @@ KrikbuzzLive/
 │   ├── src/
 │   ├── public/
 │   ├── package.json
-│   └── vite.config.ts
+│   ├── vite.config.ts
+│   └── .env.example
 │
+├── ARCHITECTURE.md
 └── README.md
 ```
 
 ---
 
-## ⚙️ Local Installation and Setup
+## ⚙️ 9. Local Installation and Setup
 
-### 📋 Prerequisites
+### Prerequisites
 
 **Backend**
+
 - Java JDK (version compatible with the project).
-- Spring Boot.
 - Maven.
 - MySQL.
 - MongoDB connection.
 
-**Frontend**
-- React.js.
-- TypeScript.
+**Frontend Development**
+
+- npm.
+- React.js and TypeScript dependencies installed through the project.
 
 **AI Services**
-- Google Gemini API Key.
-- Groq API Key.
+
+- Google Gemini API key.
+- Groq API key.
 
 **Development Tools**
+
 - IntelliJ IDEA or Eclipse.
 - Visual Studio Code.
 - Git and GitHub.
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/jayakrishna1304/KrikbuzzLive.git
@@ -299,7 +334,7 @@ git clone https://github.com/jayakrishna1304/KrikbuzzLive.git
 cd KrikbuzzLive
 ```
 
-### 2. Backend Setup – Spring Boot
+### Step 2: Backend Setup – Spring Boot
 
 Navigate to the backend directory:
 
@@ -307,9 +342,9 @@ Navigate to the backend directory:
 cd backend/KrikbuzzLive-Backend
 ```
 
-Configure the required environment variables for the database, authentication and AI services.
+Configure the required environment variables.
 
-**Backend Environment Variables:**
+Example configuration:
 
 ```properties
 MYSQLHOST=localhost
@@ -328,13 +363,9 @@ GROQ_MODEL=your_groq_model
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Run the Spring Boot application:
+Use your local environment configuration. Never commit actual passwords, API keys or JWT secrets.
 
-**Linux / macOS:**
-
-```bash
-./mvnw spring-boot:run
-```
+Run the Spring Boot application.
 
 **Windows:**
 
@@ -342,7 +373,13 @@ Run the Spring Boot application:
 mvnw.cmd spring-boot:run
 ```
 
-### 3. Frontend Setup – React.js
+**Linux/macOS:**
+
+```bash
+./mvnw spring-boot:run
+```
+
+### Step 3: Frontend Setup – React.js
 
 Open another terminal and navigate to the frontend directory:
 
@@ -350,13 +387,15 @@ Open another terminal and navigate to the frontend directory:
 cd frontend
 ```
 
-Install the required dependencies:
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Create a `.env` file in the frontend directory:
+Create a local `.env` file using `.env.example` as a reference.
+
+Example frontend configuration:
 
 ```env
 VITE_API_URL=http://localhost:8080
@@ -364,7 +403,7 @@ VITE_WS_URL=ws://localhost:8080/ws
 VITE_DEMO_MATCH_ID=demo
 ```
 
-Start the React development server:
+Start the development server:
 
 ```bash
 npm run dev
@@ -374,35 +413,89 @@ Open the local URL displayed in your terminal.
 
 ---
 
-## 🌐 Deployment
+## 🧪 10. Testing the Application
 
-The application is deployed using the following services:
+The live application supports user registration and login.
 
-| Component | Deployment Platform |
-|---|---|
-| React.js Frontend | Netlify |
-| Spring Boot Backend | Railway |
-| MySQL Database | Railway MySQL |
-| MongoDB | MongoDB Atlas |
-| AI Services | Google Gemini and Groq |
+### Suggested Evaluation Flow
 
-### Production Environment
+1. Open the live application.
+2. Register a new fan account.
+3. Log in using the registered credentials.
+4. Open the demo match.
+5. Observe automatic ball-by-ball updates.
+6. Disconnect and reconnect the network to test recovery.
+7. Submit a prediction for an upcoming over.
+8. Check prediction results and leaderboard.
+9. Send a message through fan chat.
+10. Test AI moderation using an appropriate test message.
+11. Try Ask the Match.
+12. Review AI commentary and the match summary.
 
-**Frontend:** https://krikbuzzlive-ai.netlify.app/
+### Test Login Credentials
 
-**Backend:** Hosted on Railway.
+Users can create their own accounts through the registration page and log in with their registered credentials.
 
-The frontend communicates with the deployed backend through HTTPS REST APIs and secure WebSockets.
+No shared test passwords or private credentials are published in this repository.
 
 ---
 
-## 🚀 Engineering Concepts Demonstrated
+## 🤖 11. AI Usage Log
+
+The application integrates external AI services through the Spring Boot backend.
+
+| AI Service     | Usage                   | Purpose                                                           |
+| -------------- | ----------------------- | ----------------------------------------------------------------- |
+| Google Gemini  | Ball-by-ball commentary | Generates contextual commentary using delivery information        |
+| Groq           | Ask the Match           | Answers match-related questions using available match information |
+| Groq           | Chat moderation         | Evaluates fan messages for abusive or inappropriate content       |
+| AI Integration | Match summary           | Generates a match summary when requested                          |
+
+### AI Integration Approach
+
+- AI services are integrated into backend application workflows.
+- Match-related AI responses are designed to use available application data.
+- AI commentary is separated from core live scoring operations.
+- Chat moderation helps prevent abusive content from entering fan conversations.
+
+AI-generated content may require verification and is not treated as the source of truth for match scores or prediction points.
+
+---
+
+## 🌐 12. Deployment
+
+The application is deployed using separate frontend and backend hosting services.
+
+| Component           | Deployment Platform    |
+| ------------------- | ---------------------- |
+| React.js Frontend   | Netlify                |
+| Spring Boot Backend | Railway                |
+| MySQL Database      | Railway MySQL          |
+| MongoDB             | MongoDB Atlas          |
+| AI Services         | Google Gemini and Groq |
+
+### Production Links
+
+**Live Application:**
+[https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)
+
+**GitHub Repository:**
+[https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)
+
+**Architecture Documentation:**
+[ARCHITECTURE.md](./ARCHITECTURE.md)
+
+The production frontend communicates with the backend using HTTPS REST APIs and secure WebSocket connections.
+
+---
+
+## 🚀 13. Engineering Concepts Demonstrated
 
 - Full-stack application development.
-- Java and Spring Boot application architecture.
+- Java and Spring Boot architecture.
 - REST API development.
-- Dependency Injection and Spring Security.
-- JWT authentication and authorization.
+- Dependency Injection.
+- Spring Security and JWT authentication.
 - SQL database design and relationships.
 - Native WebSocket communication.
 - Sequence-based event recovery.
@@ -414,10 +507,11 @@ The frontend communicates with the deployed backend through HTTPS REST APIs and 
 - AI-powered content moderation.
 - Asynchronous AI processing.
 - Responsive React.js frontend development.
+- Full-stack cloud deployment.
 
 ---
 
-## 🔮 Future Enhancements
+## 🔮 14. Future Enhancements
 
 - Redis Pub/Sub for multi-instance WebSocket scaling.
 - Automatic AI innings summaries with three highlights.
@@ -425,25 +519,29 @@ The frontend communicates with the deployed backend through HTTPS REST APIs and 
 - Progressive Web App support.
 - Offline scorecard access.
 - Advanced match analytics and historical statistics.
+- Improved scalability for larger concurrent audiences.
 
 ---
 
-## 👨‍💻 Developer
+## 👨‍💻 15. Developer
 
 **Jayakrishna Musham**
 
 Full Stack Developer | Java | Spring Boot | React.js | TypeScript | AI Integration
 
-**GitHub:** https://github.com/jayakrishna1304
+**GitHub:**
+[https://github.com/jayakrishna1304](https://github.com/jayakrishna1304)
 
-**Project Repository:** https://github.com/jayakrishna1304/KrikbuzzLive
+**Project Repository:**
+[https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)
 
-**Live Application:** https://krikbuzzlive-ai.netlify.app/
+**Live Application:**
+[https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)
 
 ---
 
-<p align="center">
-  <strong>🏏 Krikbuzz Live</strong>
-  <br/>
-  Every Ball. Every Prediction. Every Moment.
-</p>
+\<p align="center">
+&#x20; \<strong>🏏 Krikbuzz Live\</strong>
+&#x20; \<br/>
+&#x20; Every Ball. Every Prediction. Every Moment.
+\</p>
