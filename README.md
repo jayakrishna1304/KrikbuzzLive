@@ -1,13 +1,13 @@
 # 🏏 Krikbuzz Live – Real-Time Cricket Match Centre with AI
 
 <p align="center">
-&#x20; \<strong>Every Ball. Every Prediction. Every Moment.</strong>
+&#x20; <strong>Every Ball. Every Prediction. Every Moment.</strong>
 </p>
 
 <p align="center">
 &#x20; <a href="[https://krikbuzzlive-ai.netlify.app/](https://krikbuzzlive-ai.netlify.app/)">🌐 Live Application</a> |
 &#x20; <a href="[https://github.com/jayakrishna1304/KrikbuzzLive](https://github.com/jayakrishna1304/KrikbuzzLive)">📂 GitHub Repository</a> |
-&#x20; <a href="./ARCHITECTURE.md">🏗️ System Architecture\</a>
+&#x20; <a href="./ARCHITECTURE.md">🏗️ System Architecture</a>
 </p>
 
 
